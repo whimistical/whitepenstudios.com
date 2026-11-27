@@ -1,0 +1,29 @@
+---
+import Article from '../layouts/Article.astro';
+import { destinations } from '../config/studio';
+---
+
+<Article
+  label="Studio support"
+  title="Support the studio"
+  intro="A guide to future support and discovery options. Contributions are closed in this demo."
+  >{
+    destinations.map((d) => (
+      <section class="support-item" id={d.name.toLowerCase()}>
+        <p class="eyebrow">{d.kind}</p>
+        <h2 class="service-name">
+          <img src={d.icon} width="36" height="36" alt="" />
+          {d.name}
+        </h2>
+        <p>{d.description}</p>
+        {d.enabled && d.url ? (
+          <a class="text-link" href={d.url}>
+            Visit {d.name}
+          </a>
+        ) : (
+          <span class="availability">Unavailable in demo</span>
+        )}
+      </section>
+    ))
+  }</Article
+>

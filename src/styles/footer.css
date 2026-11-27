@@ -1,0 +1,41 @@
+footer {
+  background: #20372e;
+  color: #f7f1e4;
+  padding: 3.7rem 0 1.4rem;
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: 2.3fr repeat(3, 1fr);
+  gap: 2rem;
+}
+.foot-grid p {
+  color: #cfdbcc;
+  margin-top: 0.85rem;
+}
+.foot-grid h2 {
+  color: #c0d1c2;
+  margin-bottom: 0.7rem;
+}
+.foot-grid > div > a:not(.brand) {
+  display: block;
+  padding: 0.22rem 0;
+  max-width: max-content;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+.foot-base {
+  @apply flex justify-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #586c5f;
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  font-size: 0.82rem;
+  color: #d6e1d4;
+}
+.foot-base div {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}

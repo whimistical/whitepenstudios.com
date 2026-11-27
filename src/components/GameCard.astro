@@ -1,0 +1,13 @@
+---
+import Photo from './Photo.astro';
+import type { Game } from '../content/catalogue';
+const { game } = Astro.props as { game: Game };
+---
+
+<article class="game-card" style={'--accent:' + game.theme}>
+  <a href={'/games/' + game.slug + '/'}
+    ><div class="cover">
+      <Photo media={game.cover} />
+    </div><p class="category">{game.genre}</p><h3>{game.title}</h3></a
+  ><p>{game.summary}</p>
+</article>

@@ -1,0 +1,16 @@
+---
+import Base from './Base.astro';
+import Title from '../components/Title.astro';
+interface Props {
+  label: string;
+  title: string;
+  intro: string;
+}
+const { label, title, intro } = Astro.props;
+---
+
+<Base title={title} description={intro}
+  ><Title {label} {title} {intro} /><div class="wrap section">
+    <div class="prose"><slot /></div>
+  </div></Base
+>

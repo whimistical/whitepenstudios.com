@@ -1,0 +1,72 @@
+---
+import Brand from './Brand.astro';
+import ThemePicker from './ThemePicker.astro';
+import { studio } from '../config/studio';
+const current = Astro.url.pathname;
+---
+
+<header class="mast">
+  <div class="wrap flex items-center justify-between">
+    <Brand /><div class="header-tools">
+      <nav aria-label="Main navigation">
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-links"
+          hidden>Menu <span aria-hidden="true">☰</span></button
+        ><ul id="main-links" class="navlinks">
+          {
+            studio.nav.map((item) => (
+              <li>
+                <a
+                  class:list={[{ 'contact-link': item.href === '/contact/' }]}
+                  aria-current={
+                    current.startsWith(item.href)
+                      ? current === item.href
+                        ? 'page'
+                        : 'location'
+                      : undefined
+                  }
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav><ThemePicker />
+    </div>
+  </div>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
+  const list = document.querySelector<HTMLElement>('#main-links')!;
+  const mobile = window.matchMedia('(max-width: 680px)');
+  const mast = document.querySelector('.mast');
+  function updateHeader() {
+    mast?.classList.toggle('is-island', window.scrollY > 72);
+  }
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  function close() {
+    toggle.setAttribute('aria-expanded', 'false');
+    list.hidden = mobile.matches;
+    toggle.hidden = !mobile.matches;
+  }
+  close();
+  mobile.addEventListener('change', close);
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    list.hidden = !open;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  list.addEventListener('click', close);
+</script>

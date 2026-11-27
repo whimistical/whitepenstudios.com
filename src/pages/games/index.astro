@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Title from '../../components/Title.astro';
+import GameCard from '../../components/GameCard.astro';
+import { games } from '../../content/catalogue';
+---
+
+<Base
+  title="Game catalogue"
+  description="Browse the fictional game concepts in the White Pen Studios sketchbook."
+  ><Title
+    label="Studio sketchbook"
+    title="Game catalogue"
+    intro="Fictional worlds to explore. Each entry pairs a playable idea with photographs from its visual notebook."
+  /><section class="wrap section cards" aria-label="Game concepts">
+    {games.map((game) => <GameCard {game} />)}
+  </section></Base
+>

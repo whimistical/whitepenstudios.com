@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 670" fill="none">
+<title>Daybreak over a jade river</title>
+<defs>
+  <linearGradient id="sky" x1="750" y1="5" x2="880" y2="670" gradientUnits="userSpaceOnUse"><stop stop-color="#f9a6b6"/><stop offset=".48" stop-color="#ffd8b5"/><stop offset=".77" stop-color="#fff1cc"/><stop offset="1" stop-color="#ffeddc"/></linearGradient>
+  <linearGradient id="sun" x1="988" y1="98" x2="1007" y2="291" gradientUnits="userSpaceOnUse"><stop stop-color="#ed465b"/><stop offset=".52" stop-color="#ff784e"/><stop offset="1" stop-color="#ffc760"/></linearGradient>
+  <linearGradient id="violet" x1="850" y1="250" x2="1000" y2="492" gradientUnits="userSpaceOnUse"><stop stop-color="#7464af"/><stop offset=".58" stop-color="#a286bc"/><stop offset="1" stop-color="#f6c6cd"/></linearGradient>
+  <linearGradient id="jade" x1="880" y1="320" x2="840" y2="596" gradientUnits="userSpaceOnUse"><stop stop-color="#253f70"/><stop offset=".4" stop-color="#137e84"/><stop offset=".77" stop-color="#4aad9c"/><stop offset="1" stop-color="#a9d5bc"/></linearGradient>
+  <linearGradient id="water" x1="840" y1="467" x2="986" y2="677" gradientUnits="userSpaceOnUse"><stop stop-color="#bee2bc"/><stop offset=".56" stop-color="#75cbbc"/><stop offset="1" stop-color="#389b9d"/></linearGradient>
+  <linearGradient id="petal" x1="2" y1="-25" x2="0" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#f24467"/><stop offset=".55" stop-color="#fb8195"/><stop offset="1" stop-color="#ffd8ac"/></linearGradient>
+  <pattern id="fibres" width="112" height="71" patternUnits="userSpaceOnUse"><path d="M2 10h20m19 9h38m14 14h11M5 52h19m24 8h43M66 9h9" stroke="#fff6da" stroke-opacity=".28" stroke-width="1"/><path d="M25 30h13m22 12h22m18 18h5M4 63h11" stroke="#433654" stroke-opacity=".1" stroke-width="1"/></pattern>
+  <g id="bloom">
+    <path d="M0 1C-24 1-30-12-18-18c9-6 16 4 19 12C-9-28 4-36 13-23c6 9-4 18-8 20C17-18 31-10 25 3 21 12 11 9 5 7 20 15 14 29 3 23c-5-3-6-10-6-14-9 18-24 14-23 2 1-7 13-11 26-10Z" fill="url(#petal)"/>
+    <path d="m1 3-10-9m11 9 3-12M3 4l11 2M0 5l-8 9m10-9 3 10" stroke="#a73858" stroke-width=".8" stroke-linecap="round"/>
+    <circle cx="1" cy="4" r="3.4" fill="#fbc45e"/><circle cx="5" cy="1" r="1.4" fill="#fff1ba"/>
+  </g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v670H0z"/>
+<g transform="translate(253 -43) scale(.75)"><circle cx="1013" cy="191" r="130" fill="#ffbc8c" opacity=".25"/>
+<circle cx="1013" cy="191" r="92" fill="url(#sun)"/>
+<path d="M974 117c36-17 70-10 89 9m-136 71c36-9 75-12 112-7m-97 25c46-8 86-6 144-11m-84 49c25 1 47-3 69-10" stroke="#ffe3a2" stroke-linecap="round" opacity=".5" stroke-width="4"/></g>
+<path d="M0 358c61-18 93-21 136-37l61-37 31 6 48-36 30 12 36-19 36 14 34 5 56 46 59-5 31-23 48 13 54-39 31 8 51-28 38 18 42 44 45-3 65 35 47-15 47-48 21-1 34-27 53 38 39-64 42-59 34 42 36 21 41 87 37 8 39-27 47 39v337H0Z" fill="url(#violet)"/>
+<path d="m1072 351 55-56 31 3 45-34 17 10 39-64 41-52 14 18-35 46-14 32-32 52-42 41zM623 353l48-43 33-10 34-32 33 11 21 20 50 31-72-24-42 15-38 26z" fill="#ffe0cc" opacity=".48"/>
+<path d="M0 392c87 12 154 18 243-1 87-18 138-4 216 5 100 12 211-43 326-34 95 8 186 30 270 14 91-18 131-8 181 0 85 14 133 0 204-16v114H0Z" fill="#ffe8d3" opacity=".73"/>
+<path d="m0 557 55-75 42-15 42-45 25 1 43-30 41 24 48 24 52 67 47 10 51 12 37-16 48-46 33-9 27-36 32 19 33-4 39 33 43 7 57-53 21-6 25-56 37-40 23 8 16-36 26-16 22 23 27 39 22 4 39 56 32 26 32-23 23-9 28-46 37-18 25-36 28-16 37 27 24 45 32 12 71 80v202H0Z" fill="url(#jade)"/>
+<path d="m773 501 47-58 34-26 41-62 29-17 18-33 22-15 22 23-26-4-18 48-32 42-27 48-48 41zm272-30 50-50 24-8 27-47 41-22 33-47 20-5 23 13-34 16-13 31-48 42-23 36-44 31zM86 484l34-27 21-25 30-3 36-24 20 10-40 31-12 29-54 39z" fill="#7ed7b8" opacity=".66"/>
+<path d="m849 510 65-65 22-51 12-12-11 51-26 40-14 29m49-68 17-41 10-57 8-13 3 38-15 43m165 50 27-48 35-41 19-6-25 35-21 43-14 34M88 543l15-20 43-33 20-26" stroke="#274464" stroke-width="8" stroke-linecap="round" opacity=".44"/>
+<path d="M0 539c89 4 147-41 246-16 104 28 164 33 268 17 86-15 116-35 217-18 78 13 110 1 171-14 126-29 237 11 331-11 67-15 148-61 207-39v212H0Z" fill="url(#water)"/>
+<path d="M0 533c80 17 142-24 213-12s120 40 217 31 147-34 233-24 104 18 197-6c100-26 134-23 209-18 165 11 223 0 371-40" stroke="#fff3d2" stroke-width="20" opacity=".83"/>
+<g stroke-linecap="round"><path d="M565 618c93-20 170-13 238-30 85-21 161-43 273-34 104 8 175-10 247-30M459 636c131-4 216-25 291-31m312-27c48 0 90-4 135-12m-323 68c65-17 129-22 187-22" stroke="#fff2ce" stroke-width="3" opacity=".8"/><path d="M608 565c135-24 175 10 272-7m266 81c85 0 150-13 216-43m-1102-1c51 5 103 7 154 1" stroke="#f5bc72" stroke-width="2.8" opacity=".8"/></g>
+<path d="M1440 573c-64 0-104 17-145 38-47 23-76 41-96 59h241z" fill="#26516c"/>
+<path d="M0 587c59 2 109 10 153 38 29 18 64 30 102 45H0Z" fill="#214f64"/>
+<path d="M1440 13c-70 27-127 32-173 75-31 31-59 38-104 51-28 8-52 20-71 39 19-12 45-22 69-28 48-12 95-27 126-58 45-39 98-34 153-56Z" fill="#42314c"/>
+<path d="M1273 85c-30-4-59-7-81-32m61 49c-21 24-40 34-56 54m118-100c-13-8-20-24-28-45m-109 131c-16 4-34 1-49-8" stroke="#42314c" stroke-width="3.5" stroke-linecap="round"/>
+<g>
+  <use href="#bloom" transform="translate(1290 25) rotate(15) scale(.82)"/><use href="#bloom" transform="translate(1324 48) rotate(34) scale(1.22)"/><use href="#bloom" transform="translate(1376 30) scale(.84)"/><use href="#bloom" transform="translate(1257 91) rotate(-18) scale(1.02)"/><use href="#bloom" transform="translate(1195 56) rotate(56) scale(.74)"/><use href="#bloom" transform="translate(1208 146) scale(.83)"/><use href="#bloom" transform="translate(1150 139) rotate(-35) scale(.57)"/><use href="#bloom" transform="translate(1097 171) scale(.55)"/><use href="#bloom" transform="translate(1403 52) rotate(20) scale(.76)"/>
+</g>
+<g fill="#f45e7c" opacity=".71"><path d="M1149 217q-12-12-7-19 15 7 7 19Zm176-94q-1-16 11-15 3 7-11 15Zm-106 102q-10-7-4-12 13 1 4 12Z"/><circle cx="1230" cy="157" r="2"/><circle cx="1118" cy="166" r="3"/></g>
+<path d="M0 0h1440v670H0z" fill="url(#fibres)" opacity=".75" />
+</svg>
+

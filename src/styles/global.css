@@ -1,0 +1,15 @@
+@import '@fontsource/baskervville/latin-400.css';
+@import '@fontsource/baskervville/latin-400-italic.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import 'tailwindcss';
+@import './foundation.css';
+@import './header.css';
+@import './home.css';
+@import './footer.css';
+@import './pages.css';
+@import './motion.css';
+@import './responsive.css';
+@import './media.css';
+@import './storefront.css';
+@import './daybreak.css';

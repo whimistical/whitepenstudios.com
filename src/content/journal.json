@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "a-river-that-forgets",
+    "title": "A river that forgets its course",
+    "category": "Design notebook",
+    "intro": "A map usually tells you where to go. What happens when the people on the banks remember a different river?",
+    "paragraphs": [
+      "In this sketch for Silt Almanac, a missing footbridge became more interesting than a locked gate. The player could still cross the water. The question was who would lend them a boat, and what that person remembered about the bridge.",
+      "The almanac keeps two drawings of a crossing. One records the shape of the bank today. The other grows from conversations. When the two disagree, the player has a reason to return."
+    ]
+  },
+  {
+    "slug": "listening-to-static",
+    "title": "Listening for a shape in the static",
+    "category": "Sound & play",
+    "intro": "A tuning dial can be a puzzle you hear, see, or trace with a fingertip.",
+    "paragraphs": [
+      "For the Bellwether Relay concept, imagine two lines on a receiver. One is the signal coming over the ridge. The other is the pattern you send back. When their rhythms align, a voice resolves.",
+      "A visible trace gives the same timing clues as the audio. Testing each channel on its own is a simple way to discover which parts of a puzzle actually carry meaning."
+    ]
+  }
+]

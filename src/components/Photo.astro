@@ -1,0 +1,41 @@
+---
+import type { Game } from '../content/catalogue';
+interface Props {
+  media: Game['cover'];
+  eager?: boolean;
+  class?: string;
+}
+const { media, eager = false, class: className } = Astro.props;
+---
+
+<studio-photo
+  ><img
+    class={className}
+    src={media.src}
+    alt={media.alt}
+    width={media.width}
+    height={media.height}
+    loading={eager ? 'eager' : 'lazy'}
+  /><span class="photo-fallback" hidden>Photographic reference unavailable</span
+  ></studio-photo
+>
+<script>
+  class StudioPhoto extends HTMLElement {
+    connectedCallback() {
+      const img = this.querySelector('img');
+      const fallback = this.querySelector<HTMLElement>('.photo-fallback');
+      if (!img || !fallback) return;
+      const showFallback = () => {
+        img.hidden = true;
+        fallback.hidden = false;
+      };
+      if (img.complete && img.naturalWidth === 0) {
+        showFallback();
+        return;
+      }
+      img.addEventListener('error', showFallback, { once: true });
+    }
+  }
+  if (!customElements.get('studio-photo'))
+    customElements.define('studio-photo', StudioPhoto);
+</script>

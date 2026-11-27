@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "silt-almanac",
+    "title": "Silt Almanac",
+    "genre": "Narrative exploration",
+    "theme": "#355d58",
+    "summary": "Map a river that draws a different course each spring.",
+    "premise": "You inherit a ferry, a blank almanac, and a river that has slipped its banks. Row between villages and ask what the water carried away. Each crossing adds a new voice to a map that will never quite be finished.",
+    "activities": [
+      "Trace shifting channels with soundings from your ferry.",
+      "Trade sketches with the people who live along the banks.",
+      "Choose which crossing to make before the water turns."
+    ],
+    "demo": true,
+    "featured": 3,
+    "prototype": {
+      "instructions": "Choose a crossing for each village to complete the spring ferry circuit. Use each crossing once.",
+      "slots": ["Reedbank", "Willow End", "Stone Quay"],
+      "options": ["North ford", "Old bridge", "Deep channel"],
+      "target": [1, 3, 2],
+      "clues": [
+        "Reedbank is across the only shallow ford.",
+        "Willow End has no bridge and needs the deepest water.",
+        "The old bridge serves Stone Quay."
+      ]
+    }
+  },
+  {
+    "slug": "bellwether-relay",
+    "title": "Bellwether Relay",
+    "genre": "Signal puzzle",
+    "theme": "#594e71",
+    "summary": "Tune a chain of mountain stations by listening to the night.",
+    "premise": "Above the cloud line, an old receiver picks up a pattern in the static. Move between isolated listening posts, turn their aerials, and follow a conversation that seems to arrive a night too early.",
+    "activities": [
+      "Match signal intervals by ear or by their visual traces.",
+      "Use the shape of each ridge to find a clear transmission.",
+      "Piece together the logbooks of the last watch."
+    ],
+    "demo": true,
+    "featured": 2,
+    "prototype": {
+      "instructions": "Set the frequency at each station to restore the relay. Use each band once.",
+      "slots": ["Summit", "Saddle", "Valley"],
+      "options": ["Low band", "Middle band", "High band"],
+      "target": [3, 2, 1],
+      "clues": [
+        "The summit transmits one band above the saddle.",
+        "The valley uses the lowest band."
+      ]
+    }
+  },
+  {
+    "slug": "moss-and-minutehands",
+    "title": "Moss & Minutehands",
+    "genre": "Garden simulation",
+    "theme": "#63583d",
+    "summary": "Tend a greenhouse whose clockwork keeps time with its plants.",
+    "premise": "A glasshouse at the end of the lane has fallen out of time. Mend its tiny mechanisms, learn the habits of its seedlings, and let the garden set the pace of your afternoon.",
+    "activities": [
+      "Arrange planting tables around changing patches of light.",
+      "Fit brass gears to irrigation clocks of your own design.",
+      "Keep a notebook of small changes from one visit to the next."
+    ],
+    "demo": true,
+    "featured": 1,
+    "prototype": {
+      "instructions": "Plant one specimen on each bench to balance the greenhouse. Use each plant once.",
+      "slots": ["Sunny bench", "Shaded bench", "Damp bench"],
+      "options": ["Fern", "Moss", "Calendula"],
+      "target": [3, 1, 2],
+      "clues": [
+        "Calendula needs full sun.",
+        "Moss goes on the wettest bench.",
+        "The fern needs shade."
+      ]
+    }
+  }
+]

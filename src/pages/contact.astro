@@ -1,0 +1,53 @@
+---
+import Article from '../layouts/Article.astro';
+---
+
+<Article
+  title="Write to the studio"
+  label="Contact"
+  intro="Try the form with sample details. Your message is checked here in your browser."
+  ><noscript><p>Enable JavaScript to try the local form preview.</p></noscript
+  ><form id="contact-form" hidden autocomplete="off">
+    <div class="form-pair">
+      <label
+        >Name<input
+          required
+          maxlength="100"
+          id="sender"
+          placeholder="Your name"
+        /></label
+      ><label
+        >Email<input
+          type="email"
+          required
+          maxlength="254"
+          placeholder="you@example.com"
+        /></label
+      >
+    </div><label
+      >Subject<input
+        required
+        maxlength="150"
+        placeholder="What’s on your mind?"
+      /></label
+    ><label
+      >Message<textarea required maxlength="4000" rows="5"></textarea></label
+    ><button type="submit" class="button">Preview submission</button><p
+      id="result"
+      role="status"
+    >
+    </p>
+  </form></Article
+>
+<script>
+  import { previewContact } from '../lib/contact';
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    document.querySelector('#result')!.textContent = previewContact(form);
+  });
+  form.addEventListener('input', () => {
+    document.querySelector('#result')!.textContent = '';
+  });
+  form.hidden = false;
+</script>
