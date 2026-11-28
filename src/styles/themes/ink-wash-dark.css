@@ -1,0 +1,68 @@
+/* ========================================
+   Theme: Ink Wash — Dark Mode
+   Deep ink backgrounds with soft paper text
+
+   Applied via the `dark` class on <html> (toggled by the theme
+   button / set from system preference), NOT via a media query —
+   so the manual toggle actually works.
+   Plain custom-property overrides (not @theme) win over the
+   :root values emitted by ink-wash.css.
+   ======================================== */
+html.dark {
+  /* Accent — soft sage green-gray for dark */
+  --color-accent: #aecfc4;
+  --color-accent-light: #ffc29b;
+
+  /* Legacy neon names remapped */
+  --color-neon-orange: #ffc29b;
+  --color-neon-pink:   #ffc29b;
+  --color-neon-cyan:   #aecfc4;
+
+  /* Backgrounds — deep ink tones */
+  --color-paper: #000000;
+  --color-paper-bright: #141414;
+  --color-paper-warm: #0d0d0d;
+
+  /* Mist — dark atmospheric layers */
+  --color-mist-1: #211a18;
+  --color-mist-2: #364644;
+  --color-mist-3: #526865;
+
+  /* Ink density — inverted: lighter = more prominent */
+  --color-ink-faint: #222222;
+  --color-ink-light: #bfbbb5;
+  --color-ink-soft: #d7d2ca;
+  --color-ink: #f2efe9;
+  --color-ink-deep: #fff4ec;
+  --color-ink-black: #f9f3ee;
+
+  /* Mapped to existing utility names */
+  --color-cyber-black: #000000;
+  --color-cyber-gray:  #0d0d0d;
+
+  /* Grid — invisible */
+  --color-grid-line: rgba(212, 211, 205, 0.03);
+
+  /* Borders — barely visible in dark */
+  --color-border-glass: rgb(215 210 202 / 23%);
+  --color-border-glass-hover: rgb(215 210 202 / 40%);
+
+  /* Surfaces — dark translucent */
+  --color-glass-bg:     rgb(20 20 20 / 80%);
+  --color-glass-bg-hover: rgb(28 28 28 / 90%);
+
+  /* Text — inverted */
+  --color-text-primary:   #fff4ec;
+  --color-text-secondary: #d7d2ca;
+  --color-text-muted:     #bfbbb5;
+
+  /* Selection — inverted */
+  --color-selection-bg: #c5d9d2;
+  --color-selection-fg: #1b1b1a;
+
+  /* Shadows — deeper, cooler */
+  --shadow-glow-orange: 0 4px 24px rgba(0, 0, 0, 0.2);
+  --shadow-glow-pink:   0 8px 40px rgba(0, 0, 0, 0.25);
+
+  --radius-glass: 1rem;
+}

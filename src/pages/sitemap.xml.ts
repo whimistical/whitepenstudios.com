@@ -1,29 +1,19 @@
-import { allowIndexing, publicOrigin } from '../../site-settings.mjs';
-import { games, posts } from '../content/catalogue';
-import { legalNames } from '../config/studio';
-export function GET() {
+import type { APIRoute } from 'astro';
+import { GAMES, DOCS_TOPICS } from '../constants';
+
+export const GET: APIRoute = ({ site }) => {
   const paths = [
-    '/',
-    '/games/',
-    '/about/',
-    '/contact/',
-    '/faq/',
-    '/docs/',
-    '/support/',
-    '/blog/',
-    '/artwork/',
-    ...games.map((g) => '/games/' + g.slug + '/'),
-    ...posts.map((p) => '/blog/' + p.slug + '/'),
-    ...Object.keys(legalNames).map((s) => '/legal/' + s + '/'),
+    '/', '/about', '/games', '/docs', '/faq', '/contact',
+    '/legal/privacy-policy', '/legal/terms-of-service', '/legal/copyright',
+    ...GAMES.map(({ slug }) => `/games/${slug}`),
+    ...DOCS_TOPICS.map(({ slug }) => `/docs/${slug}`),
   ];
-  return new Response(
-    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      (allowIndexing
-        ? paths
-            .map((p) => '<url><loc>' + publicOrigin + p + '</loc></url>')
-            .join('')
-        : '') +
-      '</urlset>',
-    { headers: { 'Content-Type': 'application/xml' } },
-  );
-}
+
+  const entries = paths.map(path => `<url><loc>${new URL(path, site).href}</loc></url>`).join('\n');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries}
+</urlset>`, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
+};

@@ -1,37 +1,116 @@
 ---
-import Article from '../layouts/Article.astro';
-const questions = [
-  [
-    'Are these announced games?',
-    'Each title is a fictional design concept created for the demonstration. The images are photographic references.',
-  ],
-  [
-    'Can I play or buy a game here?',
-    'Each game page includes a free mini prototype you can play in the browser or download as an HTML file.',
-  ],
-  [
-    'Where can I support the studio?',
-    'The support page explains monthly memberships and one-time tips. Payments are disabled throughout the demo.',
-  ],
-  [
-    'What happens to contact messages?',
-    'The contact page validates sample fields in your browser. It does not transmit or save them.',
-  ],
-];
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import { FAQS } from '../constants';
+import MistDivider from '@/components/atmosphere/MistDivider.astro';
 ---
 
-<Article
-  label="Visitor guide"
-  title="Frequently asked questions"
-  intro="A few details about the games, the site, and the demo."
-  >{
-    questions.map(([q, a]) => (
-      <details>
-        <>
-          <summary>{q}</summary>
-          <p>{a}</p>
-        </>
-      </details>
-    ))
-  }<a class="text-link" href="/support/">Studio support</a></Article
->
+<Layout title="FAQ — WhitePen Studios">
+  <Header />
+
+  <main id="main-content" class="page-offset">
+
+    <!-- Hero -->
+    <section class="relative page-intro site-gutters flex justify-center overflow-hidden" aria-labelledby="faq-hero-title">
+      <header class="max-w-3xl text-center relative z-10 page-enter">
+        <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-4 md:mb-6">
+          Frequently asked
+        </p>
+        <h1 id="faq-hero-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-medium text-ink-deep tracking-tight leading-[0.95] mb-5 md:mb-6">
+          Questions <span class="text-ink-soft">& answers</span>
+        </h1>
+        <p class="text-ink-soft text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          Everything you need to know about our games, studio, and how to get help.
+        </p>
+      </header>
+    </section>
+
+    <MistDivider />
+
+    <!-- FAQ Accordion -->
+    <section class="section-spacing site-gutters flex justify-center" aria-label="Frequently asked questions">
+      <article class="max-w-3xl w-full">
+        <dl class="flex flex-col" id="faq-list">
+          {FAQS.map((faq, i) => (
+            <div class:list={['faq-item overflow-hidden', i < FAQS.length - 1 && 'border-b border-ink/[0.06]']} id={faq.id}>
+              <dt>
+                <button
+                  class="faq-trigger w-full flex items-center justify-between px-1 sm:px-2 py-5 md:py-6 text-left gap-3 md:gap-4 group"
+                  aria-expanded="false"
+                  aria-controls={`${faq.id}-answer`}
+                  id={`${faq.id}-trigger`}
+                >
+                  <span class="flex items-center gap-3 md:gap-5 flex-1 min-w-0">
+                    <span aria-hidden="true" class="text-[10px] font-mono text-ink-light min-w-[1.75rem] md:min-w-[2rem] flex-shrink-0">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span class="font-display font-medium text-sm sm:text-base md:text-lg text-ink-deep tracking-tight leading-snug">{faq.question}</span>
+                  </span>
+                  <span aria-hidden="true" class="faq-icon flex-shrink-0 w-5 h-5 md:w-6 md:h-6 border border-ink/15 rounded-full flex items-center justify-center text-ink-light group-hover:text-ink group-hover:border-ink/25 transition-all duration-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </button>
+              </dt>
+              <dd
+                id={`${faq.id}-answer`}
+                role="region"
+                aria-labelledby={`${faq.id}-trigger`}
+                class="faq-answer overflow-hidden max-h-0 transition-all duration-400 ease-in-out"
+              >
+                <p class="px-1 sm:px-2 pb-5 md:pb-6 text-ink-soft text-sm leading-relaxed ml-5 md:ml-7 mr-2 md:mr-4">
+                  {faq.answer}
+                </p>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <!-- Still have questions? -->
+        <aside class="mt-10 md:mt-14 paper-card rounded-2xl p-7 md:p-10 text-center">
+          <h2 class="text-lg sm:text-xl font-display font-medium text-ink-deep tracking-tight mb-2 md:mb-3">Still have questions?</h2>
+          <p class="text-ink-soft text-sm mb-5 md:mb-6 leading-relaxed">Can't find what you're looking for? Reach out and we'll help you out.</p>
+          <nav aria-label="Additional help" class="flex flex-wrap gap-3 md:gap-4 justify-center">
+            <a href="/contact" class="inline-flex items-center gap-2 px-5 md:px-6 py-2.5 md:py-3 pigment-button text-sm font-medium tracking-wide rounded-lg transition-all duration-500 ink-spread">
+              <span class="relative z-10">Contact us</span>
+            </a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 md:px-6 py-2.5 md:py-3 text-sm font-medium text-ink border border-ink/15 rounded-lg hover:border-ink/30 hover:bg-ink/[0.04] transition-all duration-500">
+              Join Discord
+            </a>
+          </nav>
+        </aside>
+      </article>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const triggers = document.querySelectorAll<HTMLButtonElement>('.faq-trigger');
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      // Collapse all
+      triggers.forEach((t) => {
+        t.setAttribute('aria-expanded', 'false');
+        const ans = document.getElementById(t.getAttribute('aria-controls') ?? '');
+        if (ans) ans.style.maxHeight = '0px';
+        const icon = t.querySelector<HTMLElement>('.faq-icon');
+        if (icon) icon.style.transform = 'rotate(0deg)';
+      });
+
+      // Expand the clicked one if it was closed
+      if (!isOpen) {
+        trigger.setAttribute('aria-expanded', 'true');
+        const ans = document.getElementById(trigger.getAttribute('aria-controls') ?? '');
+        if (ans) ans.style.maxHeight = `${ans.scrollHeight}px`;
+        const icon = trigger.querySelector<HTMLElement>('.faq-icon');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+</script>

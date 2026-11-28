@@ -1,0 +1,47 @@
+---
+import { TEAM } from '../../constants';
+import SectionHeading from '@/components/atmosphere/SectionHeading.astro';
+---
+
+<section id="about" class="section-spacing site-gutters flex flex-col items-center">
+  <div class="w-full max-w-site-content">
+    <SectionHeading
+      title="The people behind the games"
+      subtitle="A small, dedicated team of developers, artists, and storytellers united by a love for atmospheric game design."
+      align="center"
+    />
+
+    <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-5 md:gap-8 p-0 list-none mt-6 md:mt-8">
+      {TEAM.map((member, i) => (
+        <li>
+          <article
+            class="group text-center reveal-on-scroll"
+            style={`transition-delay: ${i * 80}ms`}
+          >
+            <figure class="aspect-square rounded-2xl overflow-hidden mb-4 md:mb-5 m-0 bg-mist-1 dark:bg-mist-1 relative">
+              <!-- Abstract avatar placeholder -->
+              <svg class="w-full h-full" viewBox="0 0 200 200" fill="none">
+                <rect width="200" height="200" fill="var(--color-mist-1)" />
+                <circle cx="100" cy="80" r="35" fill="var(--color-mist-2)" opacity="0.6" />
+                <ellipse cx="100" cy="160" rx="50" ry="40" fill="var(--color-mist-2)" opacity="0.4" />
+              </svg>
+              <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-paper/40 dark:from-paper/30 to-transparent"></span>
+            </figure>
+            <h3 class="text-sm md:text-base font-display font-medium text-ink-deep tracking-tight">{member.name}</h3>
+            <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] mt-0.5 md:mt-1">{member.role}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('active')),
+    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+  );
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+  });
+</script>

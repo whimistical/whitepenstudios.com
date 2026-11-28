@@ -1,0 +1,33 @@
+---
+import { randomInt } from 'node:crypto';
+
+const id = `ridge-${randomInt(1_000_000_000)}`;
+const pigments = ['var(--wash-indigo)', 'var(--wash-apricot)', 'var(--wash-jade)'];
+const ridges = Array.from({ length: 3 }, (_, layer) => {
+  const baseline = 84 + layer * 17;
+  const crest = Array.from({ length: 6 }, (_, index) => {
+    const x = index * 242;
+    const peak = baseline - randomInt(26, 67);
+    const summit = x + randomInt(65, 166);
+    return `L${summit - 56},${baseline - 11} ${summit - 22},${peak + 15}
+      Q${summit},${peak - 7} ${summit + 11},${peak + 5}
+      L${summit + 42},${baseline - 22} ${x + 242},${baseline + randomInt(-5, 14)}`;
+  }).join(' ');
+  return `M0,${baseline} ${crest} V180 H0 Z`;
+});
+---
+
+<svg aria-hidden="true" class="block w-full h-10 md:h-14 pointer-events-none"
+  viewBox="0 0 1452 180" preserveAspectRatio="none">
+  <defs>
+    {ridges.map((_, index) => (
+      <linearGradient id={`${id}-${index}`} x2="0%" y2="100%">
+        <stop stop-color={pigments[index]} />
+        <stop offset="95%" stop-color="var(--color-paper)" stop-opacity="0" />
+      </linearGradient>
+    ))}
+  </defs>
+  {ridges.map((ridge, index) => (
+    <path d={ridge} fill={`url(#${id}-${index})`} />
+  ))}
+</svg>

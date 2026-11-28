@@ -1,0 +1,66 @@
+/* ========================================
+   Theme: Ink Wash
+   Warm paper, mist, and ink density hierarchy
+   Inspired by atmospheric ink-wash landscapes
+   ======================================== */
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+
+  /* Accent — extremely subtle earthy green-gray */
+  --color-accent: #3f5652;
+  --color-accent-light: #91432e;
+
+  /* Legacy neon names remapped to ink palette
+     (keeps Tailwind utility classes working) */
+  --color-neon-orange: #91432e;
+  --color-neon-pink:   #91432e;
+  --color-neon-cyan:   #3f5652;
+
+  /* Backgrounds — warm paper tones */
+  --color-paper: #fcf8f1;
+  --color-paper-bright: #fffdf8;
+  --color-paper-warm: #f2e9dc;
+
+  /* Mist — atmospheric layers */
+  --color-mist-1: #ecdfc8;
+  --color-mist-2: #bdc8c5;
+  --color-mist-3: #93a7a3;
+
+  /* Ink density hierarchy */
+  --color-ink-faint: #e7ddcf;
+  --color-ink-light: #57534e;
+  --color-ink-soft: #45413b;
+  --color-ink: #302d29;
+  --color-ink-deep: #24211e;
+  --color-ink-black: #171513;
+
+  /* Mapped to existing utility names */
+  --color-cyber-black: #fcf8f1;
+  --color-cyber-gray:  #f2e9dc;
+
+  /* Grid — invisible (no grid pattern in ink-wash) */
+  --color-grid-line:   rgba(53, 54, 50, 0.03);
+
+  /* Borders — barely visible */
+  --color-border-glass: rgb(48 45 41 / 19%);
+  --color-border-glass-hover: rgb(48 45 41 / 34%);
+
+  /* Surfaces — paper-like translucency */
+  --color-glass-bg:     rgb(255 253 248 / 72%);
+  --color-glass-bg-hover: rgb(255 253 248 / 90%);
+
+  /* Text */
+  --color-text-primary:   #24211e;
+  --color-text-secondary: #45413b;
+  --color-text-muted:     #57534e;
+
+  /* Selection */
+  --color-selection-bg: #405653;
+  --color-selection-fg: #fffdf8;
+
+  /* Shadows — warm-toned, extremely soft */
+  --shadow-glow-orange: 0 4px 24px rgba(29, 30, 27, 0.06);
+  --shadow-glow-pink:   0 8px 40px rgba(29, 30, 27, 0.08);
+
+  --radius-glass: 1rem;
+}

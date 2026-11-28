@@ -1,0 +1,68 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+
+const year = new Date().getFullYear();
+const lastUpdated = "August 15, 2026";
+---
+
+<Layout title="Copyright — WhitePen Studios">
+  <Header />
+  <main id="main-content" class="page-offset">
+    <section class="section-spacing site-gutters flex justify-center" aria-label="Copyright information">
+      <article class="max-w-3xl w-full">
+
+        <nav aria-label="Breadcrumb" class="mb-8 md:mb-10">
+          <ol class="flex items-center gap-2 md:gap-3 text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] list-none p-0 m-0">
+            <li><a href="/" class="hover:text-ink transition-colors duration-400">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/legal/copyright" class="text-ink-soft">Copyright</a></li>
+          </ol>
+        </nav>
+
+        <header class="mb-10 md:mb-12">
+          <p class="text-[10px] sm:text-[11px] font-mono text-ink-light uppercase tracking-[0.2em] mb-3 md:mb-4">Legal</p>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-display font-medium text-ink-deep tracking-tight mb-3 md:mb-4 leading-tight">Copyright</h1>
+          <p class="text-ink-light text-sm font-mono">Last updated: {lastUpdated}</p>
+        </header>
+
+        <div class="space-y-5 md:space-y-6">
+
+          <section class="paper-card rounded-xl p-5 md:p-7 bg-paper-warm/50 dark:bg-paper-warm/30">
+            <p class="text-ink text-sm font-mono leading-relaxed">
+              © {year} WhitePen Studios. All rights reserved.
+            </p>
+          </section>
+
+          {[
+            { title: "Copyright Ownership", body: "All games, software, artwork, music, sound effects, written content, and other materials created by WhitePen Studios are protected by copyright law and international treaties." },
+            { title: "Trademarks", body: "\"WhitePen Studios\", \"Echoes of the Fallen\", \"Phantom Drift\", \"Hollow Garden\", and associated logos are registered or pending trademarks of WhitePen Studios. You may not use these marks without written permission." },
+            { title: "Game Content", body: "All in-game content, including but not limited to characters, environments, textures, models, animations, and code, is the property of WhitePen Studios or its licensors." },
+            { title: "Press & Media", body: "Journalists, streamers, and content creators may use screenshots, trailers, and logos from our official press kit for coverage purposes. Commercial use requires written permission." },
+            { title: "User Content", body: "If you create content using our modding tools, you retain ownership of your original creations. However, derivative works based on our intellectual property remain subject to our copyright." },
+            { title: "DMCA & Takedowns", body: "If you believe your copyrighted work has been used without authorization, please contact us at legal@whitepenstudios.com with the required information under the DMCA." },
+            { title: "Third-Party Content", body: "Our games may include third-party assets used under license. These assets remain the property of their respective owners and are subject to their own licensing terms." },
+          ].map((section) => (
+            <section class="paper-card rounded-xl p-5 md:p-7">
+              <h2 class="text-sm font-display font-medium text-ink-deep tracking-tight mb-2.5 md:mb-3">{section.title}</h2>
+              <p class="text-ink-soft text-sm leading-relaxed">{section.body}</p>
+            </section>
+          ))}
+        </div>
+
+        <nav aria-label="Legal navigation" class="mt-10 md:mt-12 grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+          <a href="/legal/privacy-policy" class="paper-card rounded-xl p-4 md:p-5 group">
+            <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] mb-0.5 md:mb-1">Previous</p>
+            <p class="font-display font-medium text-sm text-ink-deep tracking-tight group-hover:text-ink transition-colors duration-400">Privacy Policy →</p>
+          </a>
+          <a href="/legal/terms-of-service" class="paper-card rounded-xl p-4 md:p-5 text-right group">
+            <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] mb-0.5 md:mb-1">Next</p>
+            <p class="font-display font-medium text-sm text-ink-deep tracking-tight group-hover:text-ink transition-colors duration-400">Terms of Service →</p>
+          </a>
+        </nav>
+      </article>
+    </section>
+  </main>
+  <Footer />
+</Layout>

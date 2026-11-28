@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  tag?: string;
+  align?: 'left' | 'center';
+  class?: string;
+}
+
+const { title, subtitle, tag, align = 'left', class: className = '' } = Astro.props;
+---
+
+<header class:list={[
+  'mb-12 md:mb-16',
+  align === 'center' && 'text-center',
+  className
+]}>
+  {tag && (
+    <p class="text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-4">
+      {tag}
+    </p>
+  )}
+  <h2 class="text-3xl md:text-5xl font-display font-medium text-ink-deep tracking-tight leading-tight">
+    <Fragment set:html={title} />
+  </h2>
+  {subtitle && (
+    <p class="text-ink-soft text-base md:text-lg mt-4 max-w-2xl leading-relaxed" class:list={[align === 'center' && 'mx-auto']}>
+      {subtitle}
+    </p>
+  )}
+</header>

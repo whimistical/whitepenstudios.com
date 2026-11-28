@@ -1,53 +1,164 @@
 ---
-import Article from '../layouts/Article.astro';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import MistDivider from '@/components/atmosphere/MistDivider.astro';
 ---
 
-<Article
-  title="Write to the studio"
-  label="Contact"
-  intro="Try the form with sample details. Your message is checked here in your browser."
-  ><noscript><p>Enable JavaScript to try the local form preview.</p></noscript
-  ><form id="contact-form" hidden autocomplete="off">
-    <div class="form-pair">
-      <label
-        >Name<input
-          required
-          maxlength="100"
-          id="sender"
-          placeholder="Your name"
-        /></label
-      ><label
-        >Email<input
-          type="email"
-          required
-          maxlength="254"
-          placeholder="you@example.com"
-        /></label
-      >
-    </div><label
-      >Subject<input
-        required
-        maxlength="150"
-        placeholder="What’s on your mind?"
-      /></label
-    ><label
-      >Message<textarea required maxlength="4000" rows="5"></textarea></label
-    ><button type="submit" class="button">Preview submission</button><p
-      id="result"
-      role="status"
-    >
-    </p>
-  </form></Article
->
-<script>
-  import { previewContact } from '../lib/contact';
-  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    document.querySelector('#result')!.textContent = previewContact(form);
-  });
-  form.addEventListener('input', () => {
-    document.querySelector('#result')!.textContent = '';
-  });
-  form.hidden = false;
-</script>
+<Layout title="Contact — WhitePen Studios">
+  <Header />
+
+  <main id="main-content" class="page-offset">
+
+    <!-- Hero -->
+    <section class="relative page-intro site-gutters flex justify-center overflow-hidden" aria-labelledby="contact-hero-title">
+      <header class="max-w-3xl text-center relative z-10 page-enter">
+        <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-4 md:mb-6">
+          Get in touch
+        </p>
+        <h1 id="contact-hero-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-medium text-ink-deep tracking-tight leading-[0.95] mb-5 md:mb-6">
+          Let's <span class="text-ink-soft">talk</span>
+        </h1>
+        <p class="text-ink-soft text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          Have a question, partnership idea, or just want to say hello? We'd love to hear from you.
+        </p>
+      </header>
+    </section>
+
+    <MistDivider />
+
+    <!-- Contact Grid -->
+    <section class="section-spacing site-gutters flex justify-center" aria-label="Contact form and info">
+      <article class="max-w-site-content w-full grid grid-cols-1 lg:grid-cols-5 gap-8 md:gap-10 lg:gap-16">
+
+        <!-- Form — takes 3 cols -->
+        <section class="lg:col-span-3 paper-card rounded-2xl p-6 sm:p-8 md:p-10" aria-labelledby="contact-form-title">
+          <h2 id="contact-form-title" class="text-lg sm:text-xl font-display font-medium text-ink-deep tracking-tight mb-6 md:mb-8">Send a message</h2>
+          <form id="contact-form" method="POST" data-protected-form="contact" class="flex flex-col gap-5 md:gap-6">
+            <fieldset class="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6 border-none p-0 m-0">
+              <legend class="sr-only">Contact information</legend>
+              <label class="flex flex-col gap-1.5 md:gap-2">
+                <span class="text-[10px] sm:text-[11px] font-mono text-ink-light uppercase tracking-[0.15em]">Name</span>
+                <input
+                  id="contact-name"
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+                  autocomplete="name"
+                  class="bg-transparent border-b border-ink/15 px-0 py-2.5 md:py-3 text-sm text-ink focus:outline-none focus:border-ink/40 transition-colors duration-400 placeholder:text-ink-light rounded-none"
+                />
+              </label>
+              <label class="flex flex-col gap-1.5 md:gap-2">
+                <span class="text-[10px] sm:text-[11px] font-mono text-ink-light uppercase tracking-[0.15em]">Email</span>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  placeholder="you@example.com"
+                  required
+                  autocomplete="email"
+                  class="bg-transparent border-b border-ink/15 px-0 py-2.5 md:py-3 text-sm text-ink focus:outline-none focus:border-ink/40 transition-colors duration-400 placeholder:text-ink-light rounded-none"
+                />
+              </label>
+            </fieldset>
+
+            <label class="flex flex-col gap-1.5 md:gap-2">
+              <span class="text-[10px] sm:text-[11px] font-mono text-ink-light uppercase tracking-[0.15em]">Subject</span>
+              <select
+                id="contact-subject"
+                name="subject"
+                required
+                class="bg-transparent border-b border-ink/15 px-0 py-2.5 md:py-3 text-sm text-ink focus:outline-none focus:border-ink/40 transition-colors duration-400 rounded-none appearance-none"
+              >
+                <option value="" disabled selected>Select a topic...</option>
+                <option value="general">General inquiry</option>
+                <option value="press">Press & media</option>
+                <option value="partnership">Partnership</option>
+                <option value="careers">Careers</option>
+                <option value="support">Technical support</option>
+                <option value="bug">Bug report</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1.5 md:gap-2">
+              <span class="text-[10px] sm:text-[11px] font-mono text-ink-light uppercase tracking-[0.15em]">Message</span>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Tell us what's on your mind..."
+                class="bg-transparent border-b border-ink/15 px-0 py-2.5 md:py-3 text-sm text-ink focus:outline-none focus:border-ink/40 transition-colors duration-400 placeholder:text-ink-light resize-none rounded-none"
+              ></textarea>
+            </label>
+
+            <button
+              type="submit"
+              id="contact-submit"
+              class="w-full py-3 md:py-3.5 pigment-button text-sm font-medium tracking-wide rounded-lg transition-all duration-500 ink-spread mt-1 md:mt-2"
+            >
+              <span class="relative z-10">Send message</span>
+            </button>
+            <div data-verification></div>
+            <p data-form-status role="status" class="text-sm text-ink-soft"></p>
+          </form>
+        </section>
+
+        <!-- Info sidebar — takes 2 cols -->
+        <aside class="lg:col-span-2 flex flex-col gap-5 md:gap-6">
+          <!-- Direct contacts -->
+          <section class="paper-card rounded-2xl p-5 sm:p-6 md:p-7" aria-labelledby="contact-channels-title">
+            <h2 id="contact-channels-title" class="text-base font-display font-medium text-ink-deep tracking-tight mb-4 md:mb-5">Contact channels</h2>
+            <ul class="flex flex-col gap-2.5 md:gap-3 list-none p-0 m-0">
+              {[
+                { label: "General", email: "hello@whitepenstudios.com" },
+                { label: "Press", email: "press@whitepenstudios.com" },
+                { label: "Support", email: "support@whitepenstudios.com" },
+                { label: "Careers", email: "jobs@whitepenstudios.com" },
+              ].map((ch) => (
+                <li class="flex items-center justify-between border-b border-ink/[0.06] pb-2.5 md:pb-3 last:border-b-0 last:pb-0">
+                  <span class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em]">{ch.label}</span>
+                  <a href={`mailto:${ch.email}`} class="text-[11px] sm:text-xs text-ink-soft hover:text-ink transition-colors duration-400 font-mono">{ch.email}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <!-- Socials -->
+          <section class="paper-card rounded-2xl p-5 sm:p-6 md:p-7" aria-labelledby="contact-social-title">
+            <h2 id="contact-social-title" class="text-base font-display font-medium text-ink-deep tracking-tight mb-4 md:mb-5">Follow us</h2>
+            <ul class="flex flex-wrap gap-2 md:gap-2.5 list-none p-0 m-0">
+              {[
+                { name: "Twitter", href: "#" },
+                { name: "Discord", href: "#" },
+                { name: "Instagram", href: "#" },
+                { name: "YouTube", href: "#" },
+              ].map((s) => (
+                <li>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 md:px-3.5 py-1.5 rounded-full text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.15em] border border-ink/[0.08] text-ink-soft hover:text-ink hover:border-ink/20 transition-all duration-400"
+                  >
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <!-- Response time -->
+          <section class="paper-card rounded-2xl p-5 sm:p-6 md:p-7" aria-labelledby="response-time-title">
+            <h2 id="response-time-title" class="text-base font-display font-medium text-ink-deep tracking-tight mb-2">Response time</h2>
+            <p class="text-ink-soft text-sm leading-relaxed">We typically respond within <strong class="text-ink font-medium">24–48 hours</strong> on business days. For urgent support, join our Discord community.</p>
+          </section>
+        </aside>
+      </article>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

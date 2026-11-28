@@ -1,0 +1,27 @@
+---
+const { class: className, motif = 'landscape' } = Astro.props;
+---
+<svg aria-hidden="true" class={className} viewBox="0 0 620 300" fill="none">
+  {motif === 'pine' ? (
+    <g fill="var(--color-accent)">
+      <path d="M-12 43C50 59 99 102 157 103c40 1 73-17 112-14-50 2-70 23-114 22C97 109 46 75-12 66Z"/>
+      <path d="M74 82q31-22 54-51-14 33-49 56m64 17q33 17 66 15-38 8-71-12m73-12q27-18 38-40-5 27-34 43m37-6q38 8 68-4-26 17-69 8"/>
+      {[[124,39,1], [95,67,0.8], [204,118,0.82], [246,60,0.85], [313,89,0.66]].map(([x,y,scale]) => (
+        <g transform={`translate(${x} ${y}) scale(${scale})`}>
+          {Array.from({ length: 15 }, (_, i) => {
+            const length = 26 + 11 * Math.sin(i * 2.3);
+            return <path transform={`rotate(${-93 + i * 12})`} d={`M0 1Q-5 -12 -3 ${-length}Q-2 -15 1 0Z`} />;
+          })}
+        </g>
+      ))}
+    </g>
+  ) : <g>
+    <circle cx="233" cy="88" r="21" fill="var(--wash-apricot)" />
+    <path fill="var(--wash-indigo)" opacity=".55" d="M0 147q41-21 69-19l37-22 17 6 51-42 17 7 34 30 23-2 39 28 32 5 36 20q-89-9-156-4T0 163Z" />
+  <path fill="var(--wash-jade)" d="M0 152 34 144l28-21 17-3 36-42 16 9 24-23 9 3 37 47 21 10 31 24 32 8 39 17-73-7-45 3-58-9-62 4-86 12Z" />
+  <path fill="var(--wash-indigo)" d="m0 161 53-10 49-26 27-29 19 5 12-12 24 23 12 3 39 34 39 13-78-5-59 7-50 1-87 19Z" />
+  <path fill="var(--wash-jade)" d="M0 187q54-18 107-13l47 4 38-8 57 7 45-2 39 9-58 1-65-2-36 7-70-5L0 203Z" />
+  <path stroke="var(--wash-jade)" stroke-linecap="round" d="M12 211q49-12 108-9l41 1m19-3 26-2m40 11q53-5 107-1m-258 14q57-5 109-3m162-28 39 2m-371 39 29-4m247 7 59-2" />
+  <path stroke="var(--wash-apricot)" stroke-linecap="round" d="M83 204q40-4 72-2m63 19q32-3 90-1m24-15 58 1m-194 31 33-1" />
+  </g>}
+</svg>

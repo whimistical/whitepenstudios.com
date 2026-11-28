@@ -1,18 +1,147 @@
 ---
-import Article from '../layouts/Article.astro';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import { TEAM } from '../constants';
+import MistDivider from '@/components/atmosphere/MistDivider.astro';
+import InkLandscape from '@/components/atmosphere/InkLandscape.astro';
 ---
 
-<Article
-  label="The studio"
-  title="From a blank page"
-  intro="White Pen Studios is an independent game studio. This sketchbook explores how a single observation can grow into a world you can play."
-  ><h2>Start with something small</h2><p>
-    A split in a river. A hiss on a receiver. A plant reaching towards a window.
-    Each fictional game in this collection starts with a detail a player can
-    notice, then gives them a way to act on it.
-  </p><h2>Leave room for different games</h2><p>
-    Writing can suggest a rule. A piece of music can suggest a place. Sometimes
-    a mechanic comes first and the story grows around it. The studio identity
-    leaves space for each approach.
-  </p><a class="button" href="/games/">Open the sketchbook</a></Article
->
+<Layout title="About — WhitePen Studios">
+  <Header />
+
+  <main id="main-content" class="page-offset">
+
+    <!-- Hero -->
+    <section class="relative page-intro site-gutters flex justify-center overflow-hidden" aria-labelledby="about-hero-title">
+      <InkLandscape variant="mist" class="absolute bottom-0 left-0 right-0 h-32 md:h-40 opacity-50" />
+      <header class="max-w-4xl text-center relative z-10 page-enter">
+        <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-4 md:mb-6">
+          About us
+        </p>
+        <h1 id="about-hero-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-medium text-ink-deep tracking-tight leading-[0.95] mb-5 md:mb-6">
+          We make games <br class="hidden sm:block" />that <span class="text-ink-soft">stay with you</span>
+        </h1>
+        <p class="text-ink-soft text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          WhitePen Studios is an independent game developer founded in 2021. We specialize in atmospheric, narrative-driven experiences that reward curiosity and invite reflection.
+        </p>
+      </header>
+    </section>
+
+    <MistDivider />
+
+    <!-- Mission / Values -->
+    <section class="section-spacing site-gutters flex justify-center" aria-labelledby="mission-title">
+      <article class="max-w-site-content w-full">
+        <header class="mb-10 md:mb-10">
+          <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-3 md:mb-4">Our values</p>
+          <h2 id="mission-title" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-medium text-ink-deep tracking-tight max-w-2xl leading-tight">What drives every game we make</h2>
+        </header>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 md:gap-6 list-none p-0 m-0">
+          <li class="paper-card p-6 md:p-8 rounded-2xl">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-mist-2 dark:bg-mist-2 mb-5 md:mb-6 flex items-center justify-center">
+              <svg class="w-4 h-4 md:w-5 md:h-5 text-ink-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 class="text-base md:text-lg font-display font-medium text-ink-deep tracking-tight mb-2 md:mb-3">Atmosphere first</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">Every game begins with a feeling. We build worlds that evoke emotion through environment, sound, and pacing — not just mechanics.</p>
+          </li>
+          <li class="paper-card p-6 md:p-8 rounded-2xl">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-mist-2 dark:bg-mist-2 mb-5 md:mb-6 flex items-center justify-center">
+              <svg class="w-4 h-4 md:w-5 md:h-5 text-ink-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3 class="text-base md:text-lg font-display font-medium text-ink-deep tracking-tight mb-2 md:mb-3">Patient development</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">We take the time each project needs. No rushed releases, no cutting corners. Quality emerges from care and attention to detail.</p>
+          </li>
+          <li class="paper-card p-6 md:p-8 rounded-2xl sm:col-span-2 md:col-span-1">
+            <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-mist-2 dark:bg-mist-2 mb-5 md:mb-6 flex items-center justify-center">
+              <svg class="w-4 h-4 md:w-5 md:h-5 text-ink-soft" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3 class="text-base md:text-lg font-display font-medium text-ink-deep tracking-tight mb-2 md:mb-3">Player respect</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">We design for intelligent players. Our games trust you to explore, experiment, and find your own path through the world.</p>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <MistDivider />
+
+    <!-- Timeline -->
+    <section class="section-spacing site-gutters flex justify-center" aria-labelledby="timeline-title">
+      <article class="max-w-site-content w-full">
+        <header class="mb-10 md:mb-10">
+          <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-3 md:mb-4">Our journey</p>
+          <h2 id="timeline-title" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-medium text-ink-deep tracking-tight leading-tight">From a shared idea to shipped games</h2>
+        </header>
+        <ol class="relative border-l border-ink/10 ml-3 md:ml-4 space-y-8 md:space-y-10 list-none p-0">
+          {[
+            { year: "2021", title: "Studio founded", text: "A small team of friends decided to build the kind of games they wanted to play — atmospheric, thoughtful, and crafted with care." },
+            { year: "2022", title: "First prototype", text: "We shipped our first playable prototype, testing core mechanics and gathering feedback from early players." },
+            { year: "2023", title: "Echoes of the Fallen announced", text: "Our debut title was announced to an enthusiastic response, and development entered full production." },
+            { year: "2024", title: "Echoes of the Fallen released", text: "Our first game launched on PC, PlayStation, and Xbox to strong reviews and a growing community." },
+            { year: "2025", title: "Phantom Drift enters development", text: "We began work on our second title — a departure into futuristic racing with the same atmospheric sensibility." },
+            { year: "2026", title: "Hollow Garden revealed", text: "Our third project, a contemplative puzzle adventure, was revealed at Summer Game Fest." },
+          ].map((item) => (
+            <li class="ml-8 md:ml-10 relative">
+              <span aria-hidden="true" class="absolute -left-[2.55rem] md:-left-[3.1rem] top-1 w-2 h-2 md:w-2.5 md:h-2.5 bg-ink-light rounded-full border-2 border-paper dark:border-paper"></span>
+              <time class="text-[10px] font-mono text-ink-light uppercase tracking-[0.2em]">{item.year}</time>
+              <h3 class="text-lg md:text-xl font-display font-medium text-ink-deep tracking-tight mt-0.5 md:mt-1 mb-1.5 md:mb-2">{item.title}</h3>
+              <p class="text-ink-soft text-sm leading-relaxed max-w-2xl">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </article>
+    </section>
+
+    <MistDivider />
+
+    <!-- Team -->
+    <section class="section-spacing site-gutters flex justify-center" aria-labelledby="team-title">
+      <article class="max-w-site-content w-full">
+        <header class="mb-10 md:mb-10">
+          <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-3 md:mb-4">People</p>
+          <h2 id="team-title" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-medium text-ink-deep tracking-tight leading-tight">The team</h2>
+        </header>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6 list-none p-0 m-0">
+          {TEAM.map((member) => (
+            <li class="paper-card rounded-2xl overflow-hidden text-center group">
+              <figure class="relative overflow-hidden aspect-square m-0 bg-mist-1 dark:bg-mist-1">
+                <svg class="w-full h-full" viewBox="0 0 200 200" fill="none">
+                  <rect width="200" height="200" fill="var(--color-mist-1)" />
+                  <circle cx="100" cy="80" r="30" fill="var(--color-mist-2)" opacity="0.5" />
+                  <ellipse cx="100" cy="155" rx="40" ry="35" fill="var(--color-mist-2)" opacity="0.35" />
+                </svg>
+                <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-paper/30 dark:from-paper/20 to-transparent"></span>
+              </figure>
+              <footer class="p-3 md:p-4">
+                <p class="font-display font-medium text-xs md:text-sm text-ink-deep tracking-tight">{member.name}</p>
+                <p class="text-[9px] md:text-[10px] text-ink-light font-mono uppercase tracking-[0.15em] mt-0.5 md:mt-1">{member.role}</p>
+              </footer>
+            </li>
+          ))}
+        </ul>
+      </article>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-spacing site-gutters flex justify-center relative overflow-hidden" aria-labelledby="about-cta-title">
+      <InkLandscape variant="mist" class="absolute inset-0 h-full opacity-30" />
+      <article class="max-w-3xl text-center relative z-10">
+        <h2 id="about-cta-title" class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-medium text-ink-deep tracking-tight mb-5 md:mb-6">
+          Want to work <span class="text-ink-soft">with us?</span>
+        </h2>
+        <p class="text-ink-soft mb-8 md:mb-10 leading-relaxed">We're always interested in hearing from talented people who share our passion for atmospheric game design.</p>
+        <nav aria-label="Call to action" class="flex flex-wrap gap-3 md:gap-4 justify-center">
+          <a href="/contact" class="inline-flex items-center gap-2 px-6 md:px-8 py-3 md:py-3.5 pigment-button text-sm font-medium tracking-wide rounded-lg transition-all duration-500 ink-spread">
+            <span class="relative z-10">Get in touch</span>
+          </a>
+          <a href="/games" class="inline-flex items-center gap-2 px-6 md:px-8 py-3 md:py-3.5 text-sm font-medium text-ink border border-ink/15 rounded-lg hover:border-ink/30 hover:bg-ink/[0.04] transition-all duration-500">
+            View our games
+          </a>
+        </nav>
+      </article>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

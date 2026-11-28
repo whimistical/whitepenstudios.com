@@ -1,0 +1,148 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+import { DOCS_TOPICS } from '../../constants';
+
+export function getStaticPaths() {
+  return DOCS_TOPICS.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props;
+const currentIndex = DOCS_TOPICS.findIndex((t) => t.slug === topic.slug);
+const prevTopic = DOCS_TOPICS[currentIndex - 1] ?? null;
+const nextTopic = DOCS_TOPICS[currentIndex + 1] ?? null;
+---
+
+<Layout description={topic.description} title={`${topic.title} — Docs — WhitePen Studios`}>
+  <Header />
+
+  <main id="main-content" class="page-offset">
+
+    <section class="section-spacing site-gutters flex justify-center" aria-label="Documentation article">
+      <div class="max-w-site-content w-full grid grid-cols-1 lg:grid-cols-4 gap-8 md:gap-10 lg:gap-14">
+
+        <!-- Sidebar nav -->
+        <aside class="lg:col-span-1 order-2 lg:order-1">
+          <nav aria-label="Documentation navigation" class="lg:sticky lg:top-24">
+            <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.2em] mb-3 md:mb-4">Topics</p>
+            <ul class="flex flex-col gap-0.5 list-none p-0 m-0">
+              {DOCS_TOPICS.map((t) => (
+                <li>
+                  <a
+                    href={`/docs/${t.slug}`}
+                    class:list={[
+                      'block text-[12px] sm:text-[13px] py-1.5 md:py-2 px-2.5 md:px-3 rounded-lg transition-colors duration-400',
+                      t.slug === topic.slug
+                        ? 'bg-ink/[0.06] dark:bg-ink/[0.1] text-ink-deep font-medium border-l-2 border-ink pl-[calc(0.625rem_-2px)] md:pl-[calc(0.75rem_-2px)]'
+                        : 'text-ink-soft hover:text-ink hover:bg-ink/[0.03] dark:hover:bg-ink/[0.05]'
+                    ]}
+                    aria-current={t.slug === topic.slug ? 'page' : undefined}
+                  >
+                    {t.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-6 md:mt-8 pt-5 md:pt-6 border-t border-ink/[0.06]">
+              <a href="/docs" class="text-[9px] sm:text-[10px] font-mono text-ink-light hover:text-ink transition-colors duration-400 uppercase tracking-[0.15em] flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                All topics
+              </a>
+            </div>
+          </nav>
+        </aside>
+
+        <!-- Main article -->
+        <article class="lg:col-span-3 max-w-none order-1 lg:order-2">
+          <!-- Breadcrumb -->
+          <nav aria-label="Breadcrumb" class="mb-8 md:mb-10">
+            <ol class="flex items-center gap-2 md:gap-3 text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] list-none p-0 m-0">
+              <li><a href="/" class="hover:text-ink transition-colors duration-400">Home</a></li>
+              <li aria-hidden="true">/</li>
+              <li><a href="/docs" class="hover:text-ink transition-colors duration-400">Docs</a></li>
+              <li aria-hidden="true">/</li>
+              <li class="text-ink-soft truncate">{topic.title}</li>
+            </ol>
+          </nav>
+
+          <header class="mb-10 md:mb-12">
+            <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-3 md:mb-4">Documentation</p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-medium text-ink-deep tracking-tight mb-3 md:mb-4 leading-tight">{topic.title}</h1>
+            <p class="text-ink-soft text-sm md:text-base leading-relaxed">{topic.description}</p>
+          </header>
+
+          <!-- Article body -->
+          <div class="space-y-6 md:space-y-8">
+
+            <section class="paper-card rounded-2xl p-6 md:p-8" aria-labelledby="overview-section">
+              <h2 id="overview-section" class="text-base md:text-lg font-display font-medium text-ink-deep tracking-tight mb-3 md:mb-4">Overview</h2>
+              <p class="text-ink-soft text-sm leading-relaxed">This guide covers everything you need to know about <strong class="text-ink font-medium">{topic.title}</strong>. Whether you're just getting started or looking for advanced tips, you'll find what you need here.</p>
+            </section>
+
+            <section class="paper-card rounded-2xl p-6 md:p-8" aria-labelledby="quickstart-section">
+              <h2 id="quickstart-section" class="text-base md:text-lg font-display font-medium text-ink-deep tracking-tight mb-3 md:mb-4">Getting started</h2>
+              <ol class="flex flex-col gap-3 md:gap-4 list-none p-0 m-0">
+                {["Install the game or tool from your platform of choice.", "Follow the on-screen setup wizard to configure your preferences.", "Check the settings menu for accessibility and control options.", "Jump in and explore — most things are discoverable naturally."].map((step, i) => (
+                  <li class="flex items-start gap-3 md:gap-4">
+                    <span aria-hidden="true" class="flex-shrink-0 w-6 h-6 md:w-7 md:h-7 rounded-full bg-mist-2 dark:bg-mist-2 border border-ink/[0.08] flex items-center justify-center text-[9px] sm:text-[10px] font-mono text-ink-soft">{i + 1}</span>
+                    <p class="text-ink-soft text-sm leading-relaxed pt-0.5 md:pt-1">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <section class="paper-card rounded-2xl p-6 md:p-8" aria-labelledby="faq-section">
+              <h2 id="faq-section" class="text-base md:text-lg font-display font-medium text-ink-deep tracking-tight mb-3 md:mb-4">Common questions</h2>
+              <dl class="flex flex-col gap-4 md:gap-5">
+                {[
+                  { q: "How do I update to the latest version?", a: "Open your platform's game library, find the title, and check for available updates. Most platforms auto-update by default." },
+                  { q: "Can I transfer my save data between platforms?", a: "Currently, cross-platform saves are not supported. We're exploring this for future updates." },
+                  { q: "Where do I report bugs?", a: "Use the bug reporting guide on this site, or join our Discord community to report issues directly to the team." },
+                ].map((item) => (
+                  <div class="border-b border-ink/[0.06] pb-4 md:pb-5 last:border-b-0 last:pb-0">
+                    <dt class="font-display font-medium text-sm text-ink-deep mb-1.5 md:mb-2">{item.q}</dt>
+                    <dd class="text-ink-soft text-sm leading-relaxed">{item.a}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+
+            <aside class="paper-card rounded-2xl p-6 md:p-8 bg-paper-warm/50 dark:bg-paper-warm/30" aria-label="Helpful tip">
+              <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] mb-1.5 md:mb-2">Tip</p>
+              <p class="text-ink-soft text-sm leading-relaxed">Bookmark this page for quick reference. We update our documentation regularly as new features and content are added.</p>
+            </aside>
+          </div>
+
+          <!-- Prev / Next -->
+          <nav aria-label="Article navigation" class="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+            {prevTopic ? (
+              <a href={`/docs/${prevTopic.slug}`} class="paper-card rounded-xl p-4 md:p-5 group">
+                <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] mb-0.5 md:mb-1 flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                  Previous
+                </p>
+                <p class="font-display font-medium text-sm text-ink-deep tracking-tight group-hover:text-ink transition-colors duration-400">{prevTopic.title}</p>
+              </a>
+            ) : <div />}
+            {nextTopic ? (
+              <a href={`/docs/${nextTopic.slug}`} class="paper-card rounded-xl p-4 md:p-5 text-right group">
+                <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.15em] mb-0.5 md:mb-1 flex items-center justify-end gap-2">
+                  Next
+                  <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </p>
+                <p class="font-display font-medium text-sm text-ink-deep tracking-tight group-hover:text-ink transition-colors duration-400">{nextTopic.title}</p>
+              </a>
+            ) : <div />}
+          </nav>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>

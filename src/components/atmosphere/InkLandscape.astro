@@ -1,0 +1,50 @@
+---
+interface Props {
+  class?: string;
+  variant?: 'hills' | 'mist' | 'distant';
+}
+
+const { class: className = '', variant = 'hills' } = Astro.props;
+
+// Callers position this element themselves (e.g. "absolute bottom-0 ...").
+// Only fall back to `relative` when no position utility was passed — if both
+// classes are emitted, `.relative` wins in the stylesheet order and the
+// landscape stays in normal flow, breaking its parent's layout.
+const hasPosition = /\b(absolute|fixed|sticky|relative)\b/.test(className);
+
+const variants = {
+  hills: `
+    <path d="M0,120 C180,60 360,90 540,50 C720,10 900,70 1080,40 C1260,10 1380,55 1440,35 L1440,200 L0,200 Z" fill="#b9b9b2" fill-opacity="0.04" />
+    <path d="M0,140 C240,80 480,120 720,70 C960,20 1200,90 1440,55 L1440,200 L0,200 Z" fill="#d9d9d3" fill-opacity="0.03" />
+    <path d="M0,160 C300,110 600,150 900,100 C1100,70 1300,130 1440,90 L1440,200 L0,200 Z" fill="#c5c4be" fill-opacity="0.025" />
+  `,
+  mist: `
+    <ellipse cx="720" cy="100" rx="600" ry="60" fill="#d9d9d3" fill-opacity="0.04" />
+    <ellipse cx="400" cy="90" rx="400" ry="45" fill="#ecebe6" fill-opacity="0.03" />
+    <ellipse cx="1000" cy="110" rx="350" ry="40" fill="#b9b9b2" fill-opacity="0.025" />
+  `,
+  distant: `
+    <path d="M0,80 C120,30 240,60 360,25 C480,0 600,50 720,20 C840,0 960,40 1080,15 C1200,0 1320,30 1440,10 L1440,200 L0,200 Z" fill="#d9d9d3" fill-opacity="0.025" />
+    <path d="M0,100 C200,50 400,80 600,40 C800,0 1000,60 1200,30 C1320,15 1400,40 1440,25 L1440,200 L0,200 Z" fill="#ecebe6" fill-opacity="0.02" />
+  `,
+};
+---
+
+<div
+  class:list={[
+    'w-full overflow-hidden pointer-events-none',
+    !hasPosition && 'relative',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <svg
+    class="w-full h-full"
+    viewBox="0 0 1440 200"
+    fill="none"
+    preserveAspectRatio="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <Fragment set:html={variants[variant]} />
+  </svg>
+</div>

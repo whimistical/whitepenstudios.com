@@ -1,18 +1,121 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Title from '../../components/Title.astro';
-import GameCard from '../../components/GameCard.astro';
-import { games } from '../../content/catalogue';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/ui/Header.astro';
+import Footer from '../../components/ui/Footer.astro';
+import { GAMES } from '../../constants';
+import InkLandscape from '@/components/atmosphere/InkLandscape.astro';
 ---
 
-<Base
-  title="Game catalogue"
-  description="Browse the fictional game concepts in the White Pen Studios sketchbook."
-  ><Title
-    label="Studio sketchbook"
-    title="Game catalogue"
-    intro="Fictional worlds to explore. Each entry pairs a playable idea with photographs from its visual notebook."
-  /><section class="wrap section cards" aria-label="Game concepts">
-    {games.map((game) => <GameCard {game} />)}
-  </section></Base
->
+<Layout title="Games — WhitePen Studios">
+  <Header />
+
+  <main id="main-content" class="page-offset">
+    <!-- Hero -->
+    <section class="relative page-intro site-gutters flex justify-center overflow-hidden" aria-labelledby="games-hero-title">
+      <InkLandscape variant="distant" class="absolute bottom-0 left-0 right-0 h-32 md:h-40 opacity-50" />
+      <header class="max-w-4xl text-center relative z-10 page-enter">
+        <p class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.2em] mb-4 md:mb-6">
+          Our catalog
+        </p>
+        <h1 id="games-hero-title" class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-display font-medium text-ink-deep tracking-tight leading-[0.95] mb-5 md:mb-6">
+          Our <span class="text-ink-soft">games</span>
+        </h1>
+        <p class="text-ink-soft text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          Three distinct worlds, each crafted with the same attention to atmosphere, storytelling, and player experience.
+        </p>
+      </header>
+    </section>
+
+    <!-- Games Grid -->
+    <section class="section-spacing site-gutters flex justify-center" aria-label="Games list">
+      <ul class="max-w-site-content w-full flex flex-col gap-10 md:gap-12 list-none p-0 m-0">
+        {GAMES.map((game, i) => (
+          <li class="reveal-on-scroll" style={`transition-delay: ${i * 100}ms`}>
+            <a
+              href={`/games/${game.slug}`}
+              class="group block paper-card overflow-hidden"
+              aria-label={`View ${game.title}`}
+            >
+              <article class={`grid grid-cols-1 lg:grid-cols-2 ${i % 2 !== 0 ? 'lg:[direction:rtl]' : ''}`}>
+                <!-- Image area -->
+                <figure class="relative overflow-hidden min-h-[220px] sm:min-h-[260px] md:min-h-[280px] lg:min-h-[400px] m-0 lg:[direction:ltr] bg-mist-1 dark:bg-mist-1">
+                  <svg class="w-full h-full absolute inset-0" viewBox="0 0 800 400" fill="none" preserveAspectRatio="xMidYMid slice">
+                    <rect width="800" height="400" fill="var(--color-mist-1)" />
+                    <ellipse cx="400" cy="180" rx="350" ry="160" fill="var(--color-mist-2)" opacity="0.4" />
+                    <ellipse cx={i % 2 === 0 ? 250 : 550} cy="220" rx="200" ry="100" fill="var(--color-mist-3)" opacity="0.25" />
+                    <path d="M0,320 C200,270 400,310 600,280 C700,265 760,295 800,275 L800,400 L0,400 Z" fill="var(--color-mist-2)" opacity="0.15" />
+                  </svg>
+                  <span aria-hidden="true" class={`absolute inset-0 ${i % 2 !== 0 ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-paper/80 dark:from-paper/60 to-transparent`}></span>
+                  <header class="absolute top-4 left-4 md:top-6 md:left-6 z-10">
+                    <span class="text-[9px] sm:text-[10px] font-mono text-ink-soft uppercase tracking-[0.15em] px-2.5 md:px-3 py-1 md:py-1.5 rounded-full border border-ink/10 bg-paper/60 dark:bg-paper-bright/60 backdrop-blur-sm">
+                      {game.status}
+                    </span>
+                  </header>
+                </figure>
+
+                <!-- Content -->
+                <div class={`p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-center lg:[direction:ltr]`}>
+                  <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.2em] mb-2 md:mb-3">{game.genre}</p>
+                  <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-medium text-ink-deep tracking-tight mb-3 md:mb-4">{game.title}</h2>
+                  <p class="text-ink-soft text-sm leading-relaxed mb-6 md:mb-8">{game.description}</p>
+
+                  <ul class="flex flex-wrap gap-1.5 md:gap-2 list-none p-0 m-0 mb-6 md:mb-8">
+                    {game.features.map((f) => (
+                      <li class="text-[9px] sm:text-[10px] font-mono text-ink-soft px-2.5 md:px-3 py-1 md:py-1.5 border border-ink/[0.08] rounded-full bg-paper/50 dark:bg-paper-bright/50">{f}</li>
+                    ))}
+                  </ul>
+
+                  <footer class="flex items-center justify-between">
+                    <ul class="flex gap-1.5 md:gap-2 list-none p-0 m-0">
+                      {game.platforms.map((p) => (
+                        <li class="text-[9px] sm:text-[10px] font-mono text-ink-light bg-paper/50 dark:bg-paper-bright/50 px-2 md:px-2.5 py-0.5 md:py-1 rounded">{p}</li>
+                      ))}
+                    </ul>
+                    <span class="text-[10px] sm:text-[11px] font-mono text-ink-soft uppercase tracking-[0.15em] flex items-center gap-2 group-hover:gap-3 transition-all duration-500">
+                      Explore
+                      <svg class="w-3 h-3 md:w-3.5 md:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </span>
+                  </footer>
+                </div>
+              </article>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Upcoming teaser -->
+    <section class="section-spacing site-gutters flex justify-center" aria-labelledby="upcoming-title">
+      <article class="max-w-site-content w-full paper-card p-8 sm:p-10 md:p-16 text-center relative overflow-hidden">
+        <InkLandscape variant="mist" class="absolute inset-0 h-full opacity-50" />
+        <div class="relative z-10">
+          <p class="text-[9px] sm:text-[10px] font-mono text-ink-light uppercase tracking-[0.2em] mb-3 md:mb-4">
+            Coming soon
+          </p>
+          <h2 id="upcoming-title" class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-medium text-ink-deep tracking-tight mb-3 md:mb-4">
+            More worlds to discover
+          </h2>
+          <p class="text-ink-soft mb-6 md:mb-8 max-w-lg mx-auto leading-relaxed">We're always working on new experiences. Subscribe to our newsletter to be the first to know when we announce something new.</p>
+          <a
+            href="/contact"
+            class="inline-flex items-center gap-2 px-6 md:px-8 py-2.5 md:py-3.5 text-sm font-medium text-ink border border-ink/15 rounded-lg hover:border-ink/30 hover:bg-ink/[0.04] transition-all duration-500"
+          >
+            Stay updated
+          </a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach(e => e.isIntersecting && e.target.classList.add('active')),
+    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+  );
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+  });
+</script>
